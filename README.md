@@ -68,3 +68,13 @@ For more information on using the Angular CLI, including detailed command refere
 - Production vẫn tối ưu JavaScript/CSS. Font Inter được tải từ `index.html`; tắt font inlining để build không phải tải Google Fonts và không tính CSS font vào giới hạn style của component. Trình duyệt vẫn cần mạng để tải font/icon CDN.
 - Budget hiện tại: initial bundle cảnh báo ở 1.5 MB, lỗi ở 2 MB; CSS component cảnh báo ở 16 kB, lỗi ở 20 kB. Đây là điều chỉnh ngưỡng theo kích thước hiện có, không phải tối ưu giảm dung lượng bundle.
 - Cảnh báo CommonJS của `qrcode` từ `angularx-qrcode` không chặn build và được giữ để theo dõi.
+
+## Deploy Cloudflare Workers (static SPA)
+
+- Build command trong Cloudflare: `npm run build`.
+- Deploy command: `npx wrangler deploy`.
+- Root directory: thư mục chứa `package.json`, `angular.json` và `wrangler.jsonc`.
+- `assets.directory` là `./dist/projectDemoTTS/browser`; tên Worker `angulartts` không quyết định tên thư mục Angular build.
+- `npm run build` tự chạy `postbuild` để sao chép `index.csr.html` thành `index.html`, phục vụ SPA fallback khi truy cập trực tiếp các URL con. Nếu gọi trực tiếp `ng build`, cần chạy thêm `node scripts/prepare-cloudflare.mjs`.
+- Cấu hình này chỉ deploy frontend tĩnh, không chạy Express SSR trong `dist/projectDemoTTS/server`.
+- Trước khi dùng online, cập nhật `apiBaseUrl` production sang URL HTTPS của backend đã deploy và cấu hình CORS tương ứng; `localhost:8080` chỉ dùng cho phát triển trên máy cá nhân.

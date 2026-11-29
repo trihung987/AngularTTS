@@ -5,6 +5,7 @@
     "ng": "ng",
     "start": "ng serve",
     "build": "ng build",
+    "postbuild": "node scripts/prepare-cloudflare.mjs",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
     "serve:ssr:projectDemoTTS": "node dist/projectDemoTTS/server/server.mjs"
