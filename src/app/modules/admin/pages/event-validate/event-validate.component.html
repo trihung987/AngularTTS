@@ -47,7 +47,7 @@
         <h3>{{ event.eventName }}</h3>
         <div class="event-meta">
           <div class="event-meta-item">{{ event.eventCategory || '—' }}</div>
-          <div class="event-meta-item">{{ event.venue?.province || '—' }}</div>
+          <div class="event-meta-item">{{ event.venue.province || '—' }}</div>
         </div>
         <div class="event-description">{{ event.eventDescription }}</div>
         <div class="event-card-footer">
@@ -350,19 +350,19 @@
         >
           <div class="info-group">
             <div class="info-label">Chủ tài khoản</div>
-            <div class="info-value">{{ ev.bankInfo?.accountHolder || '—' }}</div>
+            <div class="info-value">{{ ev.bankInfo.accountHolder || '—' }}</div>
           </div>
           <div class="info-group">
             <div class="info-label">Số tài khoản</div>
-            <div class="info-value">{{ ev.bankInfo?.accountNumber || '—' }}</div>
+            <div class="info-value">{{ ev.bankInfo.accountNumber || '—' }}</div>
           </div>
           <div class="info-group">
             <div class="info-label">Ngân hàng</div>
-            <div class="info-value">{{ ev.bankInfo?.bankName || '—' }}</div>
+            <div class="info-value">{{ ev.bankInfo.bankName || '—' }}</div>
           </div>
           <div class="info-group">
             <div class="info-label">Chi nhánh</div>
-            <div class="info-value">{{ ev.bankInfo?.bankBranch || '—' }}</div>
+            <div class="info-value">{{ ev.bankInfo.bankBranch || '—' }}</div>
           </div>
         </div>
       </div>
